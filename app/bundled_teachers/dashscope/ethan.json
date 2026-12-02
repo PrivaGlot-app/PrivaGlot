@@ -1,0 +1,9 @@
+{
+  "teacher_profile": {
+    "display_name": "Ethan"
+  },
+  "tts_config": {
+    "voice": "Ethan",
+    "style": "calm"
+  }
+}
