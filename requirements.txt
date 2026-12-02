@@ -1,0 +1,22 @@
+# PrivaGlot - Dependencies
+# Removed: faster-whisper, ctranslate2, webrtcvad, edge-tts
+# NOTE: keep this file ASCII-only. pip parses it with the locale codec on
+# Windows (GBK on zh-CN) -- non-ASCII comments crash the install step of
+# bootstrap.ps1 (2026-11-23, caught by real-machine startup of #54 Phase 7).
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+httpx>=0.28.0
+python-dotenv>=1.0.0
+openai>=1.60.0
+# Feishu channel (v4): WebSocket long-connection event subscription only;
+# REST calls go through httpx (see app/channels/feishu/client.py).
+# Note: the SDK pins websockets to <16, which uvicorn[standard] tolerates.
+lark-oapi>=1.7.0
+# #54 Phase 2 (2026-11-22, R7 accepted ~250MB): Japanese coverage + guard
+# criteria. fugashi[unidic-lite] = MeCab + UniDic dict for the dual-side
+# (lemma,kana) coverage normalization; missing install = fail-open fallback
+# in matcher.py (deployer escape hatch). Docker image size baseline 524MB;
+# delta measured at release build (no local Docker).
+fugashi[unidic-lite]>=1.4.0
+cjclassifier>=0.1.0
